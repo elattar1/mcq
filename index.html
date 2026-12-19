@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MCQ GIT">
 <meta name="theme-color" content="#0f4c5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
   :root{--ink:#14212b;--teal:#0f4c5c;--teal2:#16697a;--bg:#f4f7f8;--card:#ffffff;--line:#dfe7ea;--muted:#5c6f7a}
   @media (prefers-color-scheme: dark){
@@ -43,6 +46,16 @@
   .s{color:var(--muted);font-size:14px;margin-top:3px}
   .chev{flex:0 0 auto;color:var(--muted);font-size:22px;line-height:1}
   footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+  #a2hs{
+    display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 6px 24px rgba(0,0,0,.18);padding:14px 44px 14px 16px;font-size:14px;line-height:1.4;
+    max-width:796px;margin:0 auto;z-index:20
+  }
+  #a2hs.show{display:block}
+  #a2hs b{font-weight:650}
+  #a2hs .x{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;border-radius:10px}
+  #a2hs .ico{display:inline-block;border:1px solid currentColor;border-radius:5px;padding:0 5px;font-size:12px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -59,5 +72,32 @@
   <a class="card" href="git5"><span class="num">6</span><span class="txt"><span class="t">Abdominal Pain</span><span class="s">Patterns, causes, the four cases</span></span><span class="chev">›</span></a>
 </main>
 <footer>Tap a quiz, answer, see the explanation</footer>
+<div id="a2hs" role="note">
+  <b>Add to Home Screen</b><br>
+  Tap the <span class="ico">Share</span> button in Safari, then <b>Add to Home Screen</b>.
+  <button class="x" aria-label="Dismiss">×</button>
+</div>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+  (function () {
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isSafari = /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(navigator.userAgent);
+    var box = document.getElementById('a2hs');
+    var dismissed = false;
+    try { dismissed = localStorage.getItem('mcq-a2hs-dismissed') === '1'; } catch (e) {}
+    if (iOS && isSafari && !standalone && !dismissed) box.classList.add('show');
+    box.querySelector('.x').addEventListener('click', function () {
+      box.classList.remove('show');
+      try { localStorage.setItem('mcq-a2hs-dismissed', '1'); } catch (e) {}
+    });
+  })();
+</script>
 </body>
 </html>
